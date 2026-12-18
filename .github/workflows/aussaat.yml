@@ -41,6 +41,10 @@ jobs:
           elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
             exit 0
           fi
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for attempt in 1 2 3; do
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" && exit 0
+            sleep 15
+          done
+          exit 1
         env:
           GH_TOKEN: ${{ github.token }}
