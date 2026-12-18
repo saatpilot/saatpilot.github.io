@@ -1,0 +1,38 @@
+name: Aussaat 2026
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/aussaat.yml']
+  schedule:
+    - cron: '15 8,11,14,17 18-31 12 *'
+    - cron: '45 9,12,15,18 18-31 12 *'
+    - cron: '15 8,11,14,17 1-2 1 *'
+    - cron: '45 9,12,15,18 1-2 1 *'
+    - cron: '25 19 18-31 12 *'
+    - cron: '25 19 1-2 1 *'
+permissions:
+  contents: write
+  pages: write
+concurrency: aussaat-serie
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: |
+          python3 .github/aussaat.py
+          git add -- index.html
+          if test -d aussaat; then git add -- aussaat; fi
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Fällige Aussaat-Beiträge veröffentlichen'
+            git push origin HEAD:main
+          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
