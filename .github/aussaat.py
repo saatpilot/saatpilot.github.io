@@ -14,7 +14,8 @@ def slug(item):
 ordered=sorted(items,key=lambda item:(0 if title(item).startswith('Sonnenblume ') else 1 if 'Kentucky Beefsteak' in title(item) else 2,title(item)))
 assert len(ordered)==128
 cotton='<li><a href="gossypium-hirsutum.html">Baumwolle Saatgut – Aussaat</a></li>'
-ordered.append(cotton)
+extras=[cotton,'<li><a href="cucurbita-maxima-atlantic-giant.html">Riesenkürbis ‘Atlantic Giant’ Saatgut – Aussaat</a></li>']
+ordered.extend(extras)
 folder=Path('aussaat')
 def slot(i):
     if i<10: return 0,220+10*i
@@ -27,13 +28,12 @@ if (day==0 and 220<=minute<=324) or (0<=day<12 and 540<=minute<1250):
         dst=folder/slug(item)
         if scheduled_day==day and minute>=due and not dst.exists():
             folder.mkdir(exist_ok=True)
-            dst.write_text(Path('.github/aussaat/gossypium-hirsutum.html').read_text('utf8') if item==cotton else read(str(dst)),encoding='utf8')
+            dst.write_text((Path('.github/aussaat')/slug(item)).read_text('utf8') if item in extras else read(str(dst)),encoding='utf8')
             new+=1
     if new:
         current=[it for it in items if (folder/slug(it)).exists()]
-        if (folder/slug(cotton)).exists():
-            current.append(cotton)
-            current.sort(key=lambda it:title(it).casefold())
+        current.extend(it for it in extras if (folder/slug(it)).exists())
+        current.sort(key=lambda it:title(it).casefold())
         (folder/'blog.css').write_text(read('aussaat/blog.css'),encoding='utf8')
         (folder/'index.html').write_text(index.replace(''.join(items),''.join(current)).replace('128 kurze Videos','Kurze Videos'),encoding='utf8')
         home=Path('index.html')
