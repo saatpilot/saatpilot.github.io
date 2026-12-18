@@ -25,26 +25,37 @@ concurrency: aussaat-serie
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
       - run: |
-          python3 .github/aussaat.py
-          git add -- index.html
-          if test -d aussaat; then git add -- aussaat; fi
-          if ! git diff --cached --quiet; then
+          publish_due() {
+            git pull --ff-only origin main
+            python3 .github/aussaat.py
+            git add -- index.html
+            if test -d aussaat; then git add -- aussaat; fi
+            if git diff --cached --quiet; then return 0; fi
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Fällige Aussaat-Beiträge veröffentlichen'
             git push origin HEAD:main
-          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            exit 0
+            for attempt in 1 2 3; do
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" && return 0
+              sleep 15
+            done
+            return 1
+          }
+          publish_due
+          # Keep the first ten releases on time even when scheduled runs queue.
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(date -u +%F)" = 2026-12-18 ]; then
+            for slot in 02:50 03:00 03:10 03:20 03:30 03:40 03:50 04:00 04:10; do
+              delay=$(( $(date -u -d "2026-12-18 $slot UTC" +%s) - $(date +%s) ))
+              if (( delay > 0 && delay < 5400 )); then
+                sleep "$delay"
+                publish_due
+              fi
+            done
           fi
-          for attempt in 1 2 3; do
-            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" && exit 0
-            sleep 15
-          done
-          exit 1
         env:
           GH_TOKEN: ${{ github.token }}
