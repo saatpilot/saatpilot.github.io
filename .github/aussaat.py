@@ -14,11 +14,16 @@ def slug(item):
 ordered=sorted(items,key=lambda item:(0 if title(item).startswith('Sonnenblume ') else 1 if 'Kentucky Beefsteak' in title(item) else 2,title(item)))
 assert len(ordered)==128
 folder=Path('aussaat')
-if 0<=day<16 and 9<=now.hour<21:
+def slot(i):
+    if i<10: return 0,220+10*i
+    return (i-10)//10,555+70*(i%10)
+minute=now.hour*60+now.minute
+if (day==0 and 220<=minute<=324) or (0<=day<12 and 540<=minute<1250):
     new=0
-    for i,item in enumerate(ordered[day*8:day*8+8]):
+    for i,item in enumerate(ordered):
+        scheduled_day,due=slot(i)
         dst=folder/slug(item)
-        if now.hour*60+now.minute>=555+i*90 and not dst.exists():
+        if scheduled_day==day and minute>=due and not dst.exists():
             folder.mkdir(exist_ok=True)
             dst.write_text(read(str(dst)),encoding='utf8')
             new+=1
