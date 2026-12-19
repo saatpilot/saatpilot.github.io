@@ -18,6 +18,7 @@ extras=[cotton,'<li><a href="cucurbita-maxima-atlantic-giant.html">Riesenkürbis
 extras.append('<li><a href="cucurbita-maxima-pink-banana-jumbo.html">Bananenkürbis ‘Pink Banana Jumbo’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-pepo-custard-white-ufo.html">Patisson ‘Custard White UFO’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-maxima-burgess-buttercup.html">Buttercup-Kürbis ‘Burgess Buttercup’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="mimosa-pudica.html">Mimose Saatgut – Aussaat</a></li>')
 ordered.extend(extras)
 folder=Path('aussaat')
 def slot(i):
