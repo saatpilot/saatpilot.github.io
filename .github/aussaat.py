@@ -22,6 +22,9 @@ extras.append('<li><a href="mimosa-pudica.html">Mimose Saatgut – Aussaat</a></
 extras.append('<li><a href="cucurbita-maxima-pacific-giant.html">Riesenkürbis ‘Pacific Giant’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-maxima-golden-hubbard.html">Hubbard-Kürbis ‘Golden Hubbard’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-pepo-black-beauty.html">Zucchini ‘Black Beauty’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="arctium-lappa.html">Große Klette Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="daucus-carota-juwarot.html">Möhre ‘Juwarot’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="melilotus-officinalis.html">Echter Steinklee Saatgut – Aussaat</a></li>')
 ordered.extend(extras)
 folder=Path('aussaat')
 def slot(i):
