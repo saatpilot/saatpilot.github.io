@@ -25,13 +25,16 @@ extras.append('<li><a href="cucurbita-pepo-black-beauty.html">Zucchini ‘Black 
 extras.append('<li><a href="arctium-lappa.html">Große Klette Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="daucus-carota-juwarot.html">Möhre ‘Juwarot’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="melilotus-officinalis.html">Echter Steinklee Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="zea-mays-golden-bantam.html">Zuckermais ‘Golden Bantam’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="cucurbita-maxima-hubbard-baby-blue.html">Hubbard-Kürbis ‘Hubbard Baby Blue’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="echinacea-pallida-blass-lila.html">Blasser Sonnenhut ‘Blass Lila’ Saatgut – Aussaat</a></li>')
 ordered.extend(extras)
 folder=Path('aussaat')
 def slot(i):
     if i<10: return 0,220+10*i
     return (i-10)//10,555+70*(i%10)
 minute=now.hour*60+now.minute
-if (day==0 and 220<=minute<=324) or (0<=day<13 and 540<=minute<1250):
+if (day==0 and 220<=minute<=324) or (0<=day<14 and 540<=minute<1250):
     new=0
     for i,item in enumerate(ordered):
         scheduled_day,due=slot(i)
