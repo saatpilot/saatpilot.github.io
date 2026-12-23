@@ -28,6 +28,7 @@ extras.append('<li><a href="melilotus-officinalis.html">Echter Steinklee Saatgut
 extras.append('<li><a href="zea-mays-golden-bantam.html">Zuckermais ‘Golden Bantam’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-maxima-hubbard-baby-blue.html">Hubbard-Kürbis ‘Hubbard Baby Blue’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="echinacea-pallida-blass-lila.html">Blasser Sonnenhut ‘Blass Lila’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="tagetes-lucida-mexican-mint.html">Mexikanischer Estragon ‘Mexican Mint’ Saatgut – Aussaat</a></li>')
 ordered.extend(extras)
 folder=Path('aussaat')
 def slot(i):
