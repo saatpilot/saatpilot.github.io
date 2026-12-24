@@ -31,6 +31,7 @@ extras.append('<li><a href="echinacea-pallida-blass-lila.html">Blasser Sonnenhut
 extras.append('<li><a href="tagetes-lucida-mexican-mint.html">Mexikanischer Estragon ‘Mexican Mint’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-maxima-green-hubbard.html">Hubbard-Kürbis ‘Green Hubbard’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="artocarpus-heterophyllus.html">Jackfruchtbaum Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="solanum-dulcamara.html">Bittersüßer Nachtschatten Saatgut – Aussaat</a></li>')
 ordered.extend(extras)
 folder=Path('aussaat')
 def slot(i):
