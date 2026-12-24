@@ -32,13 +32,16 @@ extras.append('<li><a href="tagetes-lucida-mexican-mint.html">Mexikanischer Estr
 extras.append('<li><a href="cucurbita-maxima-green-hubbard.html">Hubbard-Kürbis ‘Green Hubbard’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="artocarpus-heterophyllus.html">Jackfruchtbaum Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="solanum-dulcamara.html">Bittersüßer Nachtschatten Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="cucurbita-maxima-hubbard-large-blue.html">Hubbard-Kürbis ‘Hubbard Large Blue’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="cucurbita-maxima-golden-nugget.html">Kürbis ‘Golden Nugget’ Saatgut – Aussaat</a></li>')
 ordered.extend(extras)
 folder=Path('aussaat')
 def slot(i):
+    if i>=148: return 14+(i-148)//8,555+70*((i-148)%8)
     if i<10: return 0,220+10*i
     return (i-10)//10,555+70*(i%10)
 minute=now.hour*60+now.minute
-if (day==0 and 220<=minute<=324) or (0<=day<14 and 540<=minute<1250):
+if (day==0 and 220<=minute<=324) or (0<=day<15 and 540<=minute<1250):
     new=0
     for i,item in enumerate(ordered):
         scheduled_day,due=slot(i)
