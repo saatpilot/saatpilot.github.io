@@ -34,6 +34,8 @@ extras.append('<li><a href="artocarpus-heterophyllus.html">Jackfruchtbaum Saatgu
 extras.append('<li><a href="solanum-dulcamara.html">Bittersüßer Nachtschatten Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-maxima-hubbard-large-blue.html">Hubbard-Kürbis ‘Hubbard Large Blue’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-maxima-golden-nugget.html">Kürbis ‘Golden Nugget’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="cucurbita-moschata-waltham-butternut.html">Butternut-Kürbis ‘Waltham Butternut’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="cucurbita-maxima-potimarron.html">Hokkaido-Kürbis ‘Potimarron’ Saatgut – Aussaat</a></li>')
 ordered.extend(extras)
 folder=Path('aussaat')
 def slot(i):
