@@ -36,6 +36,7 @@ extras.append('<li><a href="cucurbita-maxima-hubbard-large-blue.html">Hubbard-K�
 extras.append('<li><a href="cucurbita-maxima-golden-nugget.html">Kürbis ‘Golden Nugget’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-moschata-waltham-butternut.html">Butternut-Kürbis ‘Waltham Butternut’ Saatgut – Aussaat</a></li>')
 extras.append('<li><a href="cucurbita-maxima-potimarron.html">Hokkaido-Kürbis ‘Potimarron’ Saatgut – Aussaat</a></li>')
+extras.append('<li><a href="daucus-carota-pariser-markt-4.html">Möhre ‘Pariser Markt 4’ Saatgut – Aussaat</a></li>')
 ordered.extend(extras)
 folder=Path('aussaat')
 def slot(i):
